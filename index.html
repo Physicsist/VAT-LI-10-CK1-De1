@@ -1,0 +1,2808 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ôn Tập Học Kì I - Vật Lí 10 (Đề 1 - Mã đề 101)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <style>
+    :root {
+      --navy-950: #091022;
+      --navy-900: #0f172a;
+      --navy-800: #1e3a8a;
+      --navy-700: #1d4ed8;
+      --navy-100: #dbeafe;
+      --navy-50: #eff6ff;
+      --gold-400: #facc15;
+      --gold-500: #eab308;
+      --gold-100: #fef9c3;
+      --white: #ffffff;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-500: #64748b;
+      --slate-700: #334155;
+      --slate-900: #0f172a;
+      --green-600: #16a34a;
+      --green-100: #dcfce7;
+      --green-50: #f0fdf4;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.18);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--slate-100);
+      color: var(--slate-900);
+      line-height: 1.55;
+    }
+
+    /* Typography & Physics Math Formatting */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 2px 4px;
+      text-align: center;
+    }
+    .frac .den {
+      padding: 2px 4px 0 4px;
+      text-align: center;
+    }
+    .vec-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: baseline;
+      line-height: 1;
+      margin: 0 1px;
+    }
+    .vec-arr {
+      font-size: 0.65em;
+      line-height: 0.5;
+      margin-bottom: 1px;
+      font-weight: 700;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .sqrt-sym {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+      font-weight: 600;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 1px 3px 0 2px;
+      display: inline-block;
+    }
+    .overline {
+      text-decoration: overline;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+      border-bottom: 3px solid var(--gold-400);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1.5px solid var(--gold-400);
+      color: var(--gold-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.2px;
+    }
+
+    .brand-title span {
+      color: var(--gold-400);
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--navy-100);
+      opacity: 0.9;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mastery-pill {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1.5px solid var(--gold-400);
+      color: var(--gold-400);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mastery-pill.mastered {
+      background: var(--gold-400);
+      color: var(--navy-900);
+    }
+
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 12px 60px;
+    }
+
+    /* Onboarding Screen */
+    .onboarding-card {
+      max-width: 560px;
+      margin: 24px auto;
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+    }
+
+    .onboarding-banner {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 24px 22px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold-400);
+    }
+
+    .onboarding-banner .school-tag {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.15);
+      border: 1px solid var(--gold-400);
+      color: var(--gold-400);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .onboarding-banner h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .onboarding-banner h1 span {
+      color: var(--gold-400);
+    }
+
+    .onboarding-banner p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--navy-100);
+    }
+
+    .onboarding-body {
+      padding: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .form-group label .req {
+      color: var(--red-600);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--slate-900);
+      background: var(--slate-50);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy-800);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-900) 100%);
+      color: var(--gold-400);
+      border: 2px solid var(--gold-400);
+      padding: 13px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.15s, filter 0.2s;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy-800);
+      border: 1.5px solid var(--navy-800);
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--navy-50);
+    }
+
+    .btn-gold {
+      background: var(--gold-400);
+      color: var(--navy-900);
+      border: none;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-500);
+    }
+
+    /* Info Bar */
+    .student-bar {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      border-left: 5px solid var(--navy-800);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .student-meta {
+      font-size: 0.88rem;
+      color: var(--slate-700);
+    }
+
+    .student-meta strong {
+      color: var(--navy-900);
+    }
+
+    .goal-tag {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    /* Quick Section Navigation */
+    .section-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 62px;
+      z-index: 90;
+      background: var(--slate-100);
+      padding: 6px 0;
+    }
+
+    .nav-tab {
+      background: var(--white);
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-tab.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: var(--white);
+    }
+
+    .nav-tab.active .tab-title {
+      color: var(--gold-400);
+    }
+
+    .tab-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: block;
+    }
+
+    .tab-stat {
+      font-size: 0.72rem;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    .nav-tab.active .tab-stat {
+      color: var(--navy-100);
+    }
+
+    .nav-tab.complete {
+      border-color: var(--green-600);
+    }
+
+    /* Section Card */
+    .exam-section {
+      display: none;
+    }
+
+    .exam-section.active {
+      display: block;
+    }
+
+    .section-banner {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      border-left: 5px solid var(--gold-400);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-banner h2 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-400);
+    }
+
+    .section-banner p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--navy-100);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--slate-200);
+      transition: border-color 0.2s;
+    }
+
+    .q-card.correct-card {
+      border-color: var(--green-600);
+      background: var(--green-50);
+    }
+
+    .q-card.wrong-card {
+      border-color: var(--red-600);
+      background: var(--red-50);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .q-num {
+      background: var(--navy-800);
+      color: var(--gold-400);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .q-points {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+
+    .q-text {
+      font-size: 0.97rem;
+      color: var(--slate-900);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .q-diagram {
+      margin: 12px 0;
+      text-align: center;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 10px;
+      overflow-x: auto;
+    }
+
+    .q-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: inline-block;
+    }
+
+    /* Part 1 Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--slate-900);
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy-800);
+      background: var(--navy-50);
+    }
+
+    .option-btn.selected {
+      border-color: var(--navy-800);
+      background: var(--navy-100);
+      font-weight: 600;
+    }
+
+    .option-btn.opt-correct {
+      border-color: var(--green-600) !important;
+      background: var(--green-100) !important;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .option-btn.opt-wrong {
+      border-color: var(--red-600) !important;
+      background: var(--red-100) !important;
+      color: #7f1d1d;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1.5px solid var(--slate-300);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--navy-900);
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .opt-letter {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+      color: var(--gold-400);
+    }
+
+    .option-btn.opt-correct .opt-letter {
+      background: var(--green-600);
+      border-color: var(--green-600);
+      color: var(--white);
+    }
+
+    .option-btn.opt-wrong .opt-letter {
+      background: var(--red-600);
+      border-color: var(--red-600);
+      color: var(--white);
+    }
+
+    /* Part 2 True/False Items */
+    .tf-item {
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      background: var(--slate-50);
+    }
+
+    .tf-item.tf-correct {
+      background: var(--green-50);
+      border-color: var(--green-600);
+    }
+
+    .tf-item.tf-wrong {
+      background: var(--red-50);
+      border-color: var(--red-600);
+    }
+
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tf-text {
+      flex: 1 1 260px;
+      font-size: 0.93rem;
+    }
+
+    .tf-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--slate-300);
+      background: var(--white);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      color: var(--slate-700);
+      transition: all 0.15s;
+    }
+
+    .tf-btn.active-true {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+      color: var(--gold-400);
+    }
+
+    .tf-btn.active-false {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+      color: var(--gold-400);
+    }
+
+    .tf-btn.res-correct {
+      background: var(--green-600) !important;
+      border-color: var(--green-600) !important;
+      color: var(--white) !important;
+    }
+
+    .tf-btn.res-wrong {
+      background: var(--red-600) !important;
+      border-color: var(--red-600) !important;
+      color: var(--white) !important;
+    }
+
+    /* Part 3 Short Answer */
+    .short-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .short-input {
+      width: 180px;
+      max-width: 100%;
+      padding: 10px 14px;
+      border: 2px solid var(--navy-800);
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      background: var(--white);
+    }
+
+    .short-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+    }
+
+    .short-unit {
+      font-weight: 700;
+      color: var(--slate-700);
+      font-size: 0.95rem;
+    }
+
+    /* Part 4 Essay */
+    .symbol-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+      background: var(--navy-50);
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--navy-100);
+    }
+
+    .sym-btn {
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      cursor: pointer;
+      min-width: 32px;
+      transition: background 0.15s;
+    }
+
+    .sym-btn:hover {
+      background: var(--navy-800);
+      color: var(--gold-400);
+    }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 145px;
+      padding: 12px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      resize: vertical;
+      background: var(--slate-50);
+    }
+
+    .essay-textarea:focus {
+      outline: none;
+      border-color: var(--navy-800);
+      background: var(--white);
+    }
+
+    /* Explanation Box */
+    .explain-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--navy-50);
+      border-left: 4px solid var(--navy-800);
+      font-size: 0.88rem;
+      color: var(--slate-900);
+      display: none;
+    }
+
+    .explain-box.visible {
+      display: block;
+    }
+
+    .explain-title {
+      font-weight: 800;
+      color: var(--navy-800);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Self-grading checklist in Part 4 */
+    .rubric-box {
+      margin-top: 14px;
+      background: var(--white);
+      border: 2px solid var(--navy-800);
+      border-radius: 12px;
+      padding: 14px;
+      display: none;
+    }
+
+    .rubric-box.visible {
+      display: block;
+    }
+
+    .rubric-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .rubric-header h4 {
+      margin: 0;
+      color: var(--navy-900);
+      font-size: 0.95rem;
+    }
+
+    .rubric-score-badge {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .rubric-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--slate-50);
+      margin-bottom: 6px;
+      border: 1px solid var(--slate-200);
+      cursor: pointer;
+    }
+
+    .rubric-step:hover {
+      background: var(--navy-50);
+    }
+
+    .rubric-step input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--navy-800);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rubric-step-text {
+      flex: 1;
+      font-size: 0.87rem;
+    }
+
+    .rubric-step-pts {
+      font-weight: 800;
+      color: var(--navy-800);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    /* Footer Navigation & Submit */
+    .section-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .submit-banner {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: 20px;
+      color: var(--white);
+      text-align: center;
+      border: 2px solid var(--gold-400);
+      box-shadow: var(--shadow-md);
+    }
+
+    .submit-banner p {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      color: var(--navy-100);
+    }
+
+    /* Certificate / Result Card */
+    .result-section {
+      display: none;
+      margin-top: 24px;
+    }
+
+    .result-section.visible {
+      display: block;
+    }
+
+    .certificate-card {
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid var(--navy-900);
+      box-shadow: var(--shadow-lg);
+      max-width: 680px;
+      margin: 0 auto 18px;
+    }
+
+    .cert-header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 20px 18px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold-400);
+    }
+
+    .cert-school {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--gold-400);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .cert-title {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .cert-subtitle {
+      font-size: 0.84rem;
+      color: var(--navy-100);
+      margin-top: 4px;
+    }
+
+    .cert-badge-mastery {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--gold-400);
+      color: var(--navy-900);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .cert-body {
+      padding: 18px;
+    }
+
+    .cert-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 520px) {
+      .cert-info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cert-info-item span {
+      color: var(--slate-500);
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .cert-info-item strong {
+      color: var(--navy-900);
+      font-size: 0.92rem;
+    }
+
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .score-table th,
+    .score-table td {
+      border: 1px solid var(--slate-200);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .score-table th {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      font-weight: 700;
+    }
+
+    .score-table tr.total-row td {
+      background: var(--navy-50);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--navy-900);
+      border-top: 2px solid var(--navy-800);
+    }
+
+    .cert-essay-summary {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.82rem;
+    }
+
+    .cert-essay-summary h5 {
+      margin: 0 0 8px;
+      color: var(--navy-900);
+      font-size: 0.86rem;
+    }
+
+    .essay-snippet {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--slate-700);
+      max-height: 130px;
+      overflow-y: auto;
+    }
+
+    .essay-snippet:last-child {
+      margin-bottom: 0;
+    }
+
+    .cert-actions {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    /* Screenshot Preview Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 16, 34, 0.78);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--gold-400);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 10px;
+      color: var(--navy-900);
+    }
+
+    .modal-box img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--slate-300);
+      margin: 10px 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .status-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy-900);
+      color: var(--gold-400);
+      border: 1.5px solid var(--gold-400);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      z-index: 1000;
+      box-shadow: var(--shadow-lg);
+      display: none;
+    }
+
+    .status-toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">VL10</div>
+        <div>
+          <div class="brand-title">Ôn tập Học kì I <span>• Đề 1</span></div>
+          <div class="brand-sub">THPT Lê Quý Đôn • Mã đề 101</div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="mastery-pill" id="header-mastery" title="Hoàn thành đạt mục tiêu 3 lần để thuộc bài">
+          🏆 Tiến độ chinh phục: <span id="mastery-count-text">0/3 lần</span>
+        </div>
+        <div class="timer-pill" id="timer-display">⏱ 00:00</div>
+        <button class="icon-btn" id="sound-toggle-btn" type="button" title="Bật/Tắt âm thanh">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ONBOARDING VIEW -->
+    <section id="onboarding-view" class="onboarding-card">
+      <div class="onboarding-banner">
+        <div class="school-tag">Trường THPT Lê Quý Đôn • Tổ Vật lí - Công nghệ</div>
+        <h1>Ôn Tập Cuối Học Kì I <span>Vật Lí 10</span></h1>
+        <p>Cấu trúc chuẩn Bộ GD&amp;ĐT (7đ Trắc nghiệm + 3đ Tự luận) • Chinh phục 3/3 lần</p>
+      </div>
+      <div class="onboarding-body">
+        <form id="onboarding-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inp-name">Họ và tên <span class="req">*</span></label>
+              <input type="text" id="inp-name" class="form-control" placeholder="Ví dụ: Nguyễn Minh Anh" required />
+            </div>
+            <div class="form-group">
+              <label for="inp-class">Lớp <span class="req">*</span></label>
+              <input type="text" id="inp-class" class="form-control" placeholder="Ví dụ: 10A1" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inp-goal">Mục tiêu điểm số (trên 10) <span class="req">*</span></label>
+              <select id="inp-goal" class="form-control" required>
+                <option value="6.0">6,0 điểm (Đạt yêu cầu)</option>
+                <option value="7.0">7,0 điểm (Khá)</option>
+                <option value="8.0" selected>8,0 điểm (Giỏi)</option>
+                <option value="8.5">8,5 điểm (Giỏi+)</option>
+                <option value="9.0">9,0 điểm (Xuất sắc)</option>
+                <option value="9.5">9,5 điểm (Đỉnh cao)</option>
+                <option value="10.0">10,0 điểm (Tuyệt đối)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inp-dream">Ước mơ của em <span class="req">*</span></label>
+              <input type="text" id="inp-dream" class="form-control" placeholder="Ví dụ: Đỗ ĐH Bách Khoa" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">
+            🚀 Bắt đầu làm bài ngay
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- EXAM VIEW -->
+    <section id="exam-view" class="hidden">
+      <!-- Student Info Bar -->
+      <div class="student-bar">
+        <div class="student-meta">
+          👤 <strong id="disp-name"></strong> (<span id="disp-class"></span>)
+          <span class="goal-tag">🎯 Mục tiêu: <span id="disp-goal"></span> đ</span>
+          <span style="display:inline-block; margin-left:6px; color:#475569;">✨ Ước mơ: <strong id="disp-dream"></strong></span>
+        </div>
+        <button type="button" class="btn-secondary" id="edit-profile-btn" style="padding:5px 10px; font-size:0.8rem;">
+          ✏️ Sửa thông tin
+        </button>
+      </div>
+
+      <!-- Quick Section Navigation -->
+      <div class="section-nav">
+        <div class="nav-tab active" data-target="sec-1">
+          <span class="tab-title">Phần I</span>
+          <span class="tab-stat" id="stat-p1">0/12 câu</span>
+        </div>
+        <div class="nav-tab" data-target="sec-2">
+          <span class="tab-title">Phần II</span>
+          <span class="tab-stat" id="stat-p2">0/2 câu</span>
+        </div>
+        <div class="nav-tab" data-target="sec-3">
+          <span class="tab-title">Phần III</span>
+          <span class="tab-stat" id="stat-p3">0/4 câu</span>
+        </div>
+        <div class="nav-tab" data-target="sec-4">
+          <span class="tab-title">Phần IV</span>
+          <span class="tab-stat" id="stat-p4">0/2 bài</span>
+        </div>
+      </div>
+
+      <!-- PART I -->
+      <div id="sec-1" class="exam-section active">
+        <div class="section-banner">
+          <h2>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (3,0 điểm)</h2>
+          <p>Gồm 12 câu hỏi (0,25 điểm/câu). Chọn 01 phương án đúng nhất A, B, C hoặc D.</p>
+        </div>
+        <div id="part1-container"></div>
+        <div class="section-footer">
+          <span></span>
+          <button type="button" class="btn-primary" style="width:auto;" onclick="switchSection('sec-2')">Sang Phần II ➡️</button>
+        </div>
+      </div>
+
+      <!-- PART II -->
+      <div id="sec-2" class="exam-section">
+        <div class="section-banner">
+          <h2>PHẦN II. Trắc nghiệm Đúng / Sai (2,0 điểm)</h2>
+          <p>Gồm 2 câu (1,0 điểm/câu). Mỗi câu có 4 ý a, b, c, d. Đúng 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ.</p>
+        </div>
+        <div id="part2-container"></div>
+        <div class="section-footer">
+          <button type="button" class="btn-secondary" onclick="switchSection('sec-1')">⬅️ Về Phần I</button>
+          <button type="button" class="btn-primary" style="width:auto;" onclick="switchSection('sec-3')">Sang Phần III ➡️</button>
+        </div>
+      </div>
+
+      <!-- PART III -->
+      <div id="sec-3" class="exam-section">
+        <div class="section-banner">
+          <h2>PHẦN III. Trắc nghiệm Trả lời ngắn (2,0 điểm)</h2>
+          <p>Gồm 4 câu (0,5 điểm/câu). Nhập giá trị số vào ô trống (chấp nhận cả dấu phẩy "," hoặc dấu chấm ".").</p>
+        </div>
+        <div id="part3-container"></div>
+        <div class="section-footer">
+          <button type="button" class="btn-secondary" onclick="switchSection('sec-2')">⬅️ Về Phần II</button>
+          <button type="button" class="btn-primary" style="width:auto;" onclick="switchSection('sec-4')">Sang Phần IV ➡️</button>
+        </div>
+      </div>
+
+      <!-- PART IV -->
+      <div id="sec-4" class="exam-section">
+        <div class="section-banner">
+          <h2>PHẦN IV. Tự luận (3,0 điểm)</h2>
+          <p>Gồm 2 bài tự luận (1,5 điểm/bài). Trình bày rõ các bước tính toán; sau khi nộp bài sẽ mở biểu điểm chi tiết để đối chiếu.</p>
+        </div>
+        <div id="part4-container"></div>
+        <div class="section-footer">
+          <button type="button" class="btn-secondary" onclick="switchSection('sec-3')">⬅️ Về Phần III</button>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- SUBMIT AREA -->
+      <div class="submit-banner" id="submit-banner">
+        <p id="submit-hint-text">Hãy kiểm tra đủ 4 phần trước khi nộp bài. Hệ thống sẽ chấm điểm tự động và mở đáp án chi tiết!</p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn-gold" id="submit-exam-btn">
+            ✅ Nộp bài &amp; Chấm điểm ngay
+          </button>
+          <button type="button" class="btn-secondary hidden" id="retry-exam-btn">
+            🔄 Làm lại lượt mới (Xáo trộn đề)
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULTS & CERTIFICATE SECTION -->
+      <section id="result-section" class="result-section">
+        <div id="part4-notice" style="max-width:680px; margin:0 auto 12px; background:#fef9c3; border:1.5px solid #eab308; color:#713f12; padding:10px 14px; border-radius:12px; font-size:0.87rem; font-weight:600;">
+          💡 <strong>Lưu ý Phần IV (Tự luận):</strong> Em hãy quay lại tab <strong>Phần IV</strong> để đối chiếu lời giải mẫu và tích chọn các bước em đã làm đúng. Điểm tổng kết và tiến độ chinh phục sẽ cập nhật ngay lập tức!
+        </div>
+
+        <div id="certificate-card" class="certificate-card">
+          <div class="cert-header">
+            <div class="cert-school">Trường THPT Lê Quý Đôn • Tổ Vật Lí - Công Nghệ</div>
+            <h3 class="cert-title">PHIẾU KẾT QUẢ &amp; CHỨNG NHẬN HOÀN THÀNH</h3>
+            <div class="cert-subtitle">Kiểm tra cuối Học kì I • Môn Vật lí 10 (Đề 1 - Mã đề 101)</div>
+            <div class="cert-badge-mastery" id="cert-mastery-badge">
+              🏆 Tiến độ chinh phục: 0/3 lần
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <div class="cert-info-grid">
+              <div class="cert-info-item">
+                <span>Học sinh</span>
+                <strong id="cert-name">-</strong>
+              </div>
+              <div class="cert-info-item">
+                <span>Lớp</span>
+                <strong id="cert-class">-</strong>
+              </div>
+              <div class="cert-info-item">
+                <span>Mục tiêu &amp; Thời gian làm</span>
+                <strong id="cert-goal-time">-</strong>
+              </div>
+              <div class="cert-info-item">
+                <span>Ước mơ của em</span>
+                <strong id="cert-dream">-</strong>
+              </div>
+            </div>
+
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th>Phần thi</th>
+                  <th>Chi tiết</th>
+                  <th style="text-align:right;">Điểm số</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Phần I</strong> (Trắc nghiệm 4 lựa chọn)</td>
+                  <td id="cert-p1-detail">0/12 câu đúng</td>
+                  <td style="text-align:right;" id="cert-p1-score">0,00 / 3,00</td>
+                </tr>
+                <tr>
+                  <td><strong>Phần II</strong> (Đúng / Sai)</td>
+                  <td id="cert-p2-detail">0/2 câu</td>
+                  <td style="text-align:right;" id="cert-p2-score">0,00 / 2,00</td>
+                </tr>
+                <tr>
+                  <td><strong>Phần III</strong> (Trả lời ngắn)</td>
+                  <td id="cert-p3-detail">0/4 câu đúng</td>
+                  <td style="text-align:right;" id="cert-p3-score">0,00 / 2,00</td>
+                </tr>
+                <tr>
+                  <td><strong>Phần IV</strong> (Tự đánh giá Tự luận)</td>
+                  <td id="cert-p4-detail">Đối chiếu biểu điểm</td>
+                  <td style="text-align:right;" id="cert-p4-score">0,00 / 3,00</td>
+                </tr>
+                <tr class="total-row">
+                  <td colspan="2">TỔNG ĐIỂM BÀI LÀM <span id="cert-status-msg" style="font-size:0.82rem; font-weight:700; margin-left:6px;"></span></td>
+                  <td style="text-align:right; color:#1e3a8a;" id="cert-total-score">0,00 / 10,0</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="cert-essay-summary">
+              <h5>📝 Tóm tắt bài làm Tự luận của học sinh (để giáo viên xác nhận):</h5>
+              <div id="cert-essay-snippets"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-actions">
+          <button type="button" class="btn-gold" id="capture-btn">
+            📸 Chụp ảnh phiếu bài làm
+          </button>
+          <button type="button" class="btn-primary" style="width:auto;" onclick="switchSection('sec-4')">
+            📝 Đối chiếu Tự luận Phần IV
+          </button>
+          <button type="button" class="btn-secondary" id="retry-bottom-btn">
+            🔄 Làm lại lượt mới
+          </button>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- MODAL FOR WARNING OR SCREENSHOT -->
+  <div id="app-modal" class="modal-overlay">
+    <div class="modal-box" id="modal-content"></div>
+  </div>
+
+  <div id="status-toast" class="status-toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU ĐỀ THI CHUẨN 100% TỪ FILE ĐỀ 1 - MÃ ĐỀ 101 (THPT LÊ QUÝ ĐÔN)
+    // =========================================================================
+    const RAW_DATA = {
+      part1: [
+        {
+          id: "P1_Q1",
+          text: "Đối tượng nghiên cứu của Vật lí học là",
+          options: [
+            { text: "các dạng vận động của vật chất và năng lượng.", isCorrect: true },
+            { text: "sự phát triển và sinh trưởng của các loài sinh vật.", isCorrect: false },
+            { text: "sự cấu tạo chất và sự biến đổi các chất hóa học.", isCorrect: false },
+            { text: "sự hình thành các tầng lớp, giai cấp trong xã hội.", isCorrect: false }
+          ],
+          explanation: "Đối tượng nghiên cứu của Vật lí học tập trung vào các dạng vận động của vật chất (chất, trường) và năng lượng."
+        },
+        {
+          id: "P1_Q2",
+          text: "Phát biểu nào sau đây là <strong>đúng</strong> khi nói về độ dịch chuyển của một vật chuyển động?",
+          options: [
+            { text: "Độ dịch chuyển là đại lượng vô hướng, luôn có giá trị dương.", isCorrect: false },
+            { text: "Độ dịch chuyển là đại lượng vectơ, cho biết độ dài và hướng sự thay đổi vị trí của vật.", isCorrect: true },
+            { text: "Độ dịch chuyển luôn có độ lớn bằng quãng đường vật đi được trên mọi quỹ đạo.", isCorrect: false },
+            { text: "Độ dịch chuyển chỉ cho biết chiều dài quỹ đạo mà vật đã đi qua.", isCorrect: false }
+          ],
+          explanation: "Độ dịch chuyển là một đại lượng vectơ nối từ vị trí đầu đến vị trí cuối, cho biết cả độ lớn và hướng sự thay đổi vị trí của vật."
+        },
+        {
+          id: "P1_Q3",
+          text: "Đại lượng được xác định bằng thương số giữa độ dịch chuyển của vật và khoảng thời gian để vật thực hiện độ dịch chuyển đó gọi là",
+          options: [
+            { text: "tốc độ trung bình.", isCorrect: false },
+            { text: "tốc độ tức thời.", isCorrect: false },
+            { text: "vận tốc trung bình.", isCorrect: true },
+            { text: "gia tốc trung bình.", isCorrect: false }
+          ],
+          explanation: "Vận tốc trung bình được xác định bởi công thức: v<sub>tb</sub> = d / Δt (thương số giữa độ dịch chuyển và khoảng thời gian)."
+        },
+        {
+          id: "P1_Q4",
+          text: "Một vận động viên bơi dọc theo chiều dài đường bơi <em>l</em> = 50 m từ đầu bể đến cuối bể hết 20 s, sau đó bơi ngược trở lại về đúng vị trí xuất phát hết 30 s. Tốc độ trung bình và vận tốc trung bình của người đó trong cả quá trình bơi lần lượt là",
+          options: [
+            { text: "2,0 m/s và 2,0 m/s.", isCorrect: false },
+            { text: "2,0 m/s và 0 m/s.", isCorrect: true },
+            { text: "0 m/s và 2,0 m/s.", isCorrect: false },
+            { text: "2,5 m/s và 1,67 m/s.", isCorrect: false }
+          ],
+          explanation: "Tổng quãng đường s = 50 + 50 = 100 m; tổng thời gian t = 20 + 30 = 50 s ⇒ tốc độ trung bình = 100/50 = 2,0 m/s. Do quay lại đúng vị trí xuất phát nên độ dịch chuyển d = 0 ⇒ vận tốc trung bình = 0 m/s."
+        },
+        {
+          id: "P1_Q5",
+          text: "Trong chuyển động thẳng biến đổi đều, đại lượng nào sau đây <strong>không đổi</strong> theo thời gian?",
+          options: [
+            { text: "Vận tốc tức thời.", isCorrect: false },
+            { text: "Độ dịch chuyển.", isCorrect: false },
+            { text: "Tọa độ của vật.", isCorrect: false },
+            { text: "Gia tốc của vật.", isCorrect: true }
+          ],
+          explanation: "Chuyển động thẳng biến đổi đều có quỹ đạo là đường thẳng và gia tốc là đại lượng không đổi theo thời gian."
+        },
+        {
+          id: "P1_Q6",
+          text: "Một vật chuyển động thẳng trên trục <em>Ox</em>, tại một thời điểm vật có vận tốc <em>v</em> và gia tốc <em>a</em>",
+          options: [
+            { text: "<em>a</em> &lt; 0 trong mọi trường hợp.", isCorrect: false },
+            { text: "<em>a</em> &gt; 0 trong mọi trường hợp.", isCorrect: false },
+            { text: "tích <em>a · v</em> &lt; 0.", isCorrect: true },
+            { text: "tích <em>a · v</em> &gt; 0.", isCorrect: false }
+          ],
+          explanation: "Theo đáp án chuẩn (C: tích <em>a · v</em> &lt; 0), điều kiện này ứng với chuyển động thẳng chậm dần (vectơ gia tốc ngược chiều vectơ vận tốc)."
+        },
+        {
+          id: "P1_Q7",
+          text: "Trong thí nghiệm thực hành đo gia tốc rơi tự do bằng đồng hồ đo thời gian hiện số và cổng quang điện, kết quả đo độ cao rơi <em>h</em> và thời gian rơi <em>t</em> được dùng để tính gia tốc rơi tự do theo công thức <em>g</em> = <span class='frac'><span class='num'>2h</span><span class='den'>t<sup>2</sup></span></span>. Sai số tỉ đối <em>δg</em> của phép đo này là",
+          options: [
+            { text: "<em>δg</em> = <span class='frac'><span class='num'>Δh</span><span class='den'>h</span></span> + 2<span class='frac'><span class='num'>Δt</span><span class='den'>t</span></span>.", isCorrect: true },
+            { text: "<em>δg</em> = <span class='frac'><span class='num'>Δh</span><span class='den'>h</span></span> + <span class='frac'><span class='num'>Δt</span><span class='den'>t</span></span>.", isCorrect: false },
+            { text: "<em>δg</em> = <span class='frac'><span class='num'>Δh</span><span class='den'>h</span></span> − 2<span class='frac'><span class='num'>Δt</span><span class='den'>t</span></span>.", isCorrect: false },
+            { text: "<em>δg</em> = 2<span class='frac'><span class='num'>Δh</span><span class='den'>h</span></span> + <span class='frac'><span class='num'>Δt</span><span class='den'>t</span></span>.", isCorrect: false }
+          ],
+          explanation: "Sai số tỉ đối của một thương (hoặc tích) bằng tổng sai số tỉ đối của các thừa số (lũy thừa bậc n nhân thêm hệ số n). Do <em>g</em> = 2<em>h</em>/<em>t</em><sup>2</sup> nên <em>δg</em> = Δ<em>h</em>/<em>h</em> + 2·Δ<em>t</em>/<em>t</em>."
+        },
+        {
+          id: "P1_Q8",
+          text: "Hợp lực <span class='vec-wrap'><span class='vec-arr'>→</span><span>F</span></span> của hai lực đồng quy <span class='vec-wrap'><span class='vec-arr'>→</span><span>F</span></span><sub>1</sub> và <span class='vec-wrap'><span class='vec-arr'>→</span><span>F</span></span><sub>2</sub> hợp với nhau một góc <em>α</em> có độ lớn được xác định bởi biểu thức nào sau đây?",
+          options: [
+            { text: "F = <span class='sqrt-wrap'><span class='sqrt-sym'>√</span><span class='sqrt-body'>F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub>cosα</span></span>.", isCorrect: true },
+            { text: "F = <span class='sqrt-wrap'><span class='sqrt-sym'>√</span><span class='sqrt-body'>F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> − 2F<sub>1</sub>F<sub>2</sub>cosα</span></span>.", isCorrect: false },
+            { text: "F = F<sub>1</sub> + F<sub>2</sub> + 2F<sub>1</sub>F<sub>2</sub>cosα.", isCorrect: false },
+            { text: "F = <span class='sqrt-wrap'><span class='sqrt-sym'>√</span><span class='sqrt-body'>F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> + F<sub>1</sub>F<sub>2</sub>cosα</span></span>.", isCorrect: false }
+          ],
+          explanation: "Theo quy tắc hình bình hành và định lí hàm số cosin: F = √(F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub>cosα)."
+        },
+        {
+          id: "P1_Q9",
+          text: "Theo định luật I Newton, nếu một vật không chịu tác dụng của lực nào hoặc chịu tác dụng của các lực có hợp lực bằng không thì vật đang đứng yên sẽ",
+          options: [
+            { text: "bắt đầu chuyển động nhanh dần đều.", isCorrect: false },
+            { text: "tiếp tục đứng yên.", isCorrect: true },
+            { text: "chuyển động tròn đều.", isCorrect: false },
+            { text: "chuyển động chậm dần đều.", isCorrect: false }
+          ],
+          explanation: "Định luật I Newton: Nếu hợp lực tác dụng lên vật bằng 0 thì vật đang đứng yên sẽ tiếp tục đứng yên, vật đang chuyển động sẽ tiếp tục chuyển động thẳng đều."
+        },
+        {
+          id: "P1_Q10",
+          text: "Khi vận chuyển hàng hóa trên đường, một xe tải chở đầy hàng nặng khó hãm phanh để dừng lại hơn so với chính chiếc xe tải đó khi chạy không chở hàng là vì",
+          options: [
+            { text: "khi chở đầy hàng, lực hãm phanh của xe luôn bằng không.", isCorrect: false },
+            { text: "khi chở đầy hàng, xe có khối lượng lớn hơn nên mức quán tính lớn hơn.", isCorrect: true },
+            { text: "khi chạy không chở hàng, xe không chịu tác dụng của lực cản không khí.", isCorrect: false },
+            { text: "khi chở đầy hàng, trọng lực tác dụng lên xe làm xe tự tăng tốc về phía trước.", isCorrect: false }
+          ],
+          explanation: "Khối lượng là đại lượng đặc trưng cho mức quán tính của vật. Khối lượng càng lớn thì mức quán tính càng lớn, càng khó thay đổi vận tốc (khó dừng lại)."
+        },
+        {
+          id: "P1_Q11",
+          text: "Đặc điểm nào sau đây là <strong>sai</strong> khi nói về cặp lực và phản lực trong định luật III Newton?",
+          options: [
+            { text: "Luôn xuất hiện và mất đi đồng thời.", isCorrect: false },
+            { text: "Luôn cùng giá, cùng độ lớn và ngược chiều.", isCorrect: false },
+            { text: "Luôn đặt vào cùng một vật nên tự triệt tiêu nhau.", isCorrect: true },
+            { text: "Luôn là hai lực cùng loại (cùng bản chất).", isCorrect: false }
+          ],
+          explanation: "Cặp lực và phản lực đặt vào hai vật khác nhau nên KHÔNG tự triệt tiêu nhau."
+        },
+        {
+          id: "P1_Q12",
+          text: "Phát biểu nào sau đây là <strong>đúng</strong> khi nói về trọng lực và lực căng dây?",
+          options: [
+            { text: "Trọng lực tác dụng lên vật có điểm đặt tại trọng tâm của vật, phương thẳng đứng, chiều từ trên xuống.", isCorrect: true },
+            { text: "Trọng lượng của một vật luôn không đổi khi đưa vật từ Trái Đất lên Mặt Trăng.", isCorrect: false },
+            { text: "Lực căng dây có phương vuông góc với sợi dây và chỉ xuất hiện ở một đầu sợi dây.", isCorrect: false },
+            { text: "Khi sợi dây bị chùng (không bị kéo căng), độ lớn lực căng dây đạt giá trị cực đại.", isCorrect: false }
+          ],
+          explanation: "Trọng lực có điểm đặt tại trọng tâm của vật, phương thẳng đứng và chiều hướng xuống dưới (về phía tâm Trái Đất)."
+        }
+      ],
+
+      part2: [
+        {
+          id: "P2_Q13",
+          text: "Một vật chuyển động thẳng có đồ thị độ dịch chuyển – thời gian (<em>d</em> − <em>t</em>) được mô tả như hình vẽ bên dưới.",
+          svg: `<svg viewBox="0 0 340 235" width="320" height="220" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="340" height="235" fill="#ffffff"/>
+            <!-- Grid lines -->
+            <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+              <line x1="50" y1="35" x2="295" y2="35"/>
+              <line x1="50" y1="75" x2="295" y2="75"/>
+              <line x1="50" y1="115" x2="295" y2="115"/>
+              <line x1="50" y1="155" x2="295" y2="155"/>
+              <line x1="110" y1="30" x2="110" y2="195"/>
+              <line x1="170" y1="30" x2="170" y2="195"/>
+              <line x1="230" y1="30" x2="230" y2="195"/>
+              <line x1="290" y1="30" x2="290" y2="195"/>
+            </g>
+            <!-- Axes -->
+            <line x1="50" y1="195" x2="310" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="310,195 302,191 302,199" fill="#0f172a"/>
+            <line x1="50" y1="195" x2="50" y2="20" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="50,20 46,28 54,28" fill="#0f172a"/>
+            <!-- Axis Labels -->
+            <text x="38" y="16" font-size="12" font-weight="bold" fill="#0f172a">d (m)</text>
+            <text x="312" y="210" font-size="12" font-weight="bold" fill="#0f172a">t (s)</text>
+            <!-- Y ticks -->
+            <text x="35" y="200" font-size="11" fill="#334155">0</text>
+            <text x="35" y="159" font-size="11" fill="#334155">1</text>
+            <text x="35" y="119" font-size="11" fill="#334155">2</text>
+            <text x="35" y="79" font-size="11" fill="#334155">3</text>
+            <text x="35" y="39" font-size="11" fill="#334155">4</text>
+            <!-- X ticks -->
+            <text x="106" y="212" font-size="11" fill="#334155">1</text>
+            <text x="166" y="212" font-size="11" fill="#334155">2</text>
+            <text x="226" y="212" font-size="11" fill="#334155">3</text>
+            <text x="286" y="212" font-size="11" fill="#334155">4</text>
+            <!-- Projection dashed lines -->
+            <g stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3">
+              <line x1="170" y1="35" x2="170" y2="195"/>
+              <line x1="230" y1="35" x2="230" y2="195"/>
+              <line x1="290" y1="115" x2="290" y2="195"/>
+              <line x1="50" y1="35" x2="170" y2="35"/>
+              <line x1="50" y1="115" x2="290" y2="115"/>
+            </g>
+            <!-- Graph Path: (0,0)->(2,4)->(3,4)->(4,2) -->
+            <polyline points="50,195 170,35 230,35 290,115" fill="none" stroke="#1e3a8a" stroke-width="2.8"/>
+            <circle cx="50" cy="195" r="3.8" fill="#1e3a8a"/>
+            <circle cx="170" cy="35" r="4" fill="#1e3a8a"/>
+            <circle cx="230" cy="35" r="4" fill="#1e3a8a"/>
+            <circle cx="290" cy="115" r="4" fill="#1e3a8a"/>
+          </svg>`,
+          items: [
+            {
+              key: "a",
+              text: "Từ thời điểm <em>t</em> = 0 đến <em>t</em> = 2 s, vật chuyển động thẳng đều theo chiều dương; từ <em>t</em> = 2 s đến <em>t</em> = 3 s, vật đứng yên.",
+              isTrue: true
+            },
+            {
+              key: "b",
+              text: "Nếu trong giai đoạn từ <em>t</em> = 3 s đến <em>t</em> = 4 s, vật chuyển động thẳng đều theo chiều âm với tốc độ 2 m/s thì tích giữa gia tốc và vận tốc của vật trong giai đoạn này nhỏ hơn không.",
+              isTrue: false
+            },
+            {
+              key: "c",
+              text: "Trong toàn bộ thời gian 4 s khảo sát, tốc độ trung bình của vật là 1,5 m/s và vận tốc trung bình của vật là 0,5 m/s.",
+              isTrue: true
+            },
+            {
+              key: "d",
+              text: "Nếu sau giây thứ 4, vật tiếp tục đi thêm 2 m theo chiều âm để trở về vị trí ban đầu rồi rẽ vuông góc đi thẳng một đoạn 3 m thì độ lớn độ dịch chuyển tổng hợp của vật kể từ lúc xuất phát là 3 m.",
+              isTrue: true
+            }
+          ],
+          explanation: "<strong>a) Đúng:</strong> Đoạn 0–2 s là đường thẳng dốc lên (chuyển động thẳng đều theo chiều dương); đoạn 2–3 s nằm ngang (<em>d</em> không đổi = 4 m ⇒ đứng yên).<br><strong>b) Sai:</strong> Trong chuyển động thẳng đều, gia tốc <em>a</em> = 0 nên tích <em>a · v</em> = 0 (không nhỏ hơn 0).<br><strong>c) Đúng:</strong> Quãng đường <em>s</em> = 4 + 0 + 2 = 6 m ⇒ tốc độ TB = 6/4 = 1,5 m/s; độ dịch chuyển <em>d</em> = 2 m ⇒ vận tốc TB = 2/4 = 0,5 m/s.<br><strong>d) Đúng:</strong> Sau khi quay về vị trí xuất phát (<em>d</em><sub>1</sub> = 0), vật đi thẳng tiếp 3 m nên độ lớn độ dịch chuyển tổng hợp bằng 3 m."
+        },
+        {
+          id: "P2_Q14",
+          text: "Một thùng hàng có khối lượng <em>m</em> = 20 kg đặt trên mặt sàn kho nằm ngang. Biết hệ số ma sát trượt giữa thùng hàng và mặt sàn là <em>μ</em> = 0,25, lấy gia tốc rơi tự do <em>g</em> = 10 m/s<sup>2</sup>.",
+          items: [
+            {
+              key: "a",
+              text: "Khi thùng hàng nằm yên trên mặt sàn ngang, trọng lực <span class='vec-wrap'><span class='vec-arr'>→</span><span>P</span></span> và phản lực <span class='vec-wrap'><span class='vec-arr'>→</span><span>N</span></span> của mặt sàn là hai lực cân bằng nhau nên hợp lực tác dụng lên thùng hàng bằng không.",
+              isTrue: true
+            },
+            {
+              key: "b",
+              text: "Khi thùng hàng đang trượt thẳng đều trên mặt sàn ngang, nếu bỗng nhiên lực kéo và lực ma sát biến mất đồng thời thì theo định luật I Newton, thùng hàng sẽ tiếp tục chuyển động thẳng đều.",
+              isTrue: true
+            },
+            {
+              key: "c",
+              text: "Độ lớn lực ma sát trượt tác dụng lên thùng hàng phụ thuộc vào diện tích mặt đáy tiếp xúc của thùng với mặt sàn và tỉ lệ thuận với độ lớn áp lực.",
+              isTrue: false
+            },
+            {
+              key: "d",
+              text: "Nếu tác dụng vào thùng hàng đang đứng yên một lực kéo nằm ngang có độ lớn <em>F</em> = 80 N thì thùng hàng trượt nhanh dần đều với gia tốc có độ lớn 1,5 m/s<sup>2</sup>.",
+              isTrue: true
+            }
+          ],
+          explanation: "<strong>a) Đúng:</strong> <span class='vec-wrap'><span class='vec-arr'>→</span><span>P</span></span> và <span class='vec-wrap'><span class='vec-arr'>→</span><span>N</span></span> cùng tác dụng vào thùng hàng, cùng giá, ngược chiều và cùng độ lớn ⇒ hai lực cân bằng.<br><strong>b) Đúng:</strong> Khi hợp lực tác dụng bằng 0, vật đang chuyển động sẽ tiếp tục chuyển động thẳng đều (Định luật I Newton).<br><strong>c) Sai:</strong> Lực ma sát trượt KHÔNG phụ thuộc vào diện tích tiếp xúc.<br><strong>d) Đúng:</strong> <em>F</em><sub>ms</sub> = <em>μmg</em> = 0,25·20·10 = 50 N ⇒ <em>a</em> = (<em>F</em> − <em>F</em><sub>ms</sub>)/<em>m</em> = (80 − 50)/20 = 1,5 m/s<sup>2</sup>."
+        }
+      ],
+
+      part3: [
+        {
+          id: "P3_Q15",
+          text: "Đường kính của một viên bi thép được đo bởi thước kẹp trong 5 lần đo cho các giá trị lần lượt là 2,620 cm; 2,625 cm; 2,630 cm; 2,628 cm và 2,626 cm. Bỏ qua sai số dụng cụ. Sai số tỉ đối của phép đo đường kính viên bi bằng bao nhiêu phần trăm? <em>(Kết quả làm tròn đến chữ số hàng phần mười)</em>.",
+          unit: "%",
+          answer: 0.1,
+          explanation: "Giá trị trung bình: <span class='overline'>d</span> = (2,620 + 2,625 + 2,630 + 2,628 + 2,626)/5 = 2,6258 cm.<br>Sai số tuyệt đối trung bình: <span class='overline'>Δd</span> = (0,0058 + 0,0008 + 0,0042 + 0,0022 + 0,0002)/5 = 0,00264 cm.<br>Sai số tỉ đối: <em>δd</em> = (0,00264 / 2,6258) · 100% ≈ 0,1005% ≈ <strong>0,1%</strong>."
+        },
+        {
+          id: "P3_Q16",
+          text: "Một ô tô đang chạy trên đường thẳng với tốc độ 54 km/h thì người lái xe hãm phanh cho ô tô chạy thẳng chậm dần đều. Sau khi chạy thêm được 250 m thì tốc độ của ô tô còn lại là 5 m/s. Thời gian kể từ lúc ô tô bắt đầu hãm phanh cho đến khi dừng hẳn là bao nhiêu giây? <em>(Kết quả làm tròn đến chữ số hàng phần mười)</em>.",
+          unit: "s",
+          answer: 37.5,
+          explanation: "Đổi <em>v</em><sub>0</sub> = 54 km/h = 15 m/s; <em>v</em> = 5 m/s; <em>s</em> = 250 m.<br>Áp dụng <em>v</em><sup>2</sup> − <em>v</em><sub>0</sub><sup>2</sup> = 2<em>as</em> ⇒ 5<sup>2</sup> − 15<sup>2</sup> = 2·<em>a</em>·250 ⇒ <em>a</em> = −200/500 = −0,4 m/s<sup>2</sup>.<br>Thời gian đến khi dừng hẳn (<em>v'</em> = 0): <em>t</em> = (0 − 15)/(−0,4) = <strong>37,5 s</strong>."
+        },
+        {
+          id: "P3_Q17",
+          text: "Một vật được thả rơi tự do từ độ cao <em>h</em> = 80 m so với mặt đất tại nơi có gia tốc rơi tự do <em>g</em> = 10 m/s<sup>2</sup>. Bỏ qua sức cản của không khí. Tốc độ của vật ngay trước khi chạm đất là bao nhiêu m/s?",
+          unit: "m/s",
+          answer: 40,
+          explanation: "Tốc độ ngay trước khi chạm đất: <em>v</em> = √(2<em>gh</em>) = √(2 · 10 · 80) = √1600 = <strong>40 m/s</strong>."
+        },
+        {
+          id: "P3_Q18",
+          text: "Một chậu hoa có khối lượng <em>m</em> = 3,5 kg được treo đứng yên cân bằng ở chính giữa hai sợi dây đối xứng hợp với nhau một góc 120° tại nơi có gia tốc rơi tự do <em>g</em> = 9,8 m/s<sup>2</sup>. Độ lớn lực căng trên mỗi sợi dây bằng bao nhiêu niutơn (N)? <em>(Kết quả làm tròn đến chữ số hàng phần mười)</em>.",
+          unit: "N",
+          answer: 34.3,
+          explanation: "Trọng lượng chậu hoa: <em>P</em> = <em>mg</em> = 3,5 · 9,8 = 34,3 N.<br>Do hai dây đối xứng hợp nhau góc 120° nên mỗi dây hợp với phương thẳng đứng góc 60° (hoặc áp dụng quy tắc hình bình hành hai vectơ bằng nhau hợp góc 120° có hợp lực <em>F</em> = <em>T</em> = <em>P</em>) ⇒ <em>T</em> = 2<em>T</em>·cos60°? Ta có 2<em>T</em>cos60° = <em>P</em> ⇒ <em>T</em> = <em>P</em> = <strong>34,3 N</strong>."
+        }
+      ],
+
+      part4: [
+        {
+          id: "P4_B1",
+          title: "Bài tự luận: Đồ thị vận tốc – thời gian",
+          text: "Một ô tô chuyển động thẳng có đồ thị vận tốc – thời gian (<em>v</em> − <em>t</em>) trong 8 s đầu tiên được cho như hình vẽ bên dưới.<br><strong>a)</strong> Tính gia tốc của ô tô trong từng giai đoạn: từ 0 đến 2 s, từ 2 s đến 6 s và từ 6 s đến 8 s.<br><strong>b)</strong> Tính độ dịch chuyển và tốc độ trung bình của ô tô trong cả khoảng thời gian 8 s đó.",
+          svg: `<svg viewBox="0 0 340 235" width="320" height="220" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="340" height="235" fill="#ffffff"/>
+            <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+              <line x1="50" y1="35" x2="295" y2="35"/>
+              <line x1="50" y1="67" x2="295" y2="67"/>
+              <line x1="50" y1="99" x2="295" y2="99"/>
+              <line x1="50" y1="131" x2="295" y2="131"/>
+              <line x1="50" y1="163" x2="295" y2="163"/>
+              <line x1="110" y1="30" x2="110" y2="195"/>
+              <line x1="170" y1="30" x2="170" y2="195"/>
+              <line x1="230" y1="30" x2="230" y2="195"/>
+              <line x1="290" y1="30" x2="290" y2="195"/>
+            </g>
+            <!-- Axes -->
+            <line x1="50" y1="195" x2="310" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="310,195 302,191 302,199" fill="#0f172a"/>
+            <line x1="50" y1="195" x2="50" y2="20" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="50,20 46,28 54,28" fill="#0f172a"/>
+            <text x="26" y="16" font-size="12" font-weight="bold" fill="#0f172a">v (m/s)</text>
+            <text x="312" y="210" font-size="12" font-weight="bold" fill="#0f172a">t (s)</text>
+            <!-- Y ticks -->
+            <text x="34" y="200" font-size="11" fill="#334155">0</text>
+            <text x="34" y="167" font-size="11" fill="#334155">1</text>
+            <text x="34" y="135" font-size="11" fill="#334155">2</text>
+            <text x="34" y="103" font-size="11" fill="#334155">3</text>
+            <text x="34" y="71" font-size="11" fill="#334155">4</text>
+            <text x="34" y="39" font-size="11" fill="#334155">5</text>
+            <!-- X ticks -->
+            <text x="106" y="212" font-size="11" fill="#334155">2</text>
+            <text x="166" y="212" font-size="11" fill="#334155">4</text>
+            <text x="226" y="212" font-size="11" fill="#334155">6</text>
+            <text x="286" y="212" font-size="11" fill="#334155">8</text>
+            <!-- Projection dashed -->
+            <g stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3">
+              <line x1="110" y1="35" x2="110" y2="195"/>
+              <line x1="230" y1="35" x2="230" y2="195"/>
+              <line x1="50" y1="35" x2="110" y2="35"/>
+            </g>
+            <!-- Graph: (0,0)->(2,5)->(6,5)->(8,0) -->
+            <polyline points="50,195 110,35 230,35 290,195" fill="none" stroke="#1e3a8a" stroke-width="2.8"/>
+            <circle cx="50" cy="195" r="3.8" fill="#1e3a8a"/>
+            <circle cx="110" cy="35" r="4" fill="#1e3a8a"/>
+            <circle cx="230" cy="35" r="4" fill="#1e3a8a"/>
+            <circle cx="290" cy="195" r="3.8" fill="#1e3a8a"/>
+          </svg>`,
+          maxPoints: 1.5,
+          rubric: [
+            {
+              id: "B1_S1",
+              text: "<strong>a) Giai đoạn 0 → 2 s:</strong> <em>a</em><sub>1</sub> = (<em>v</em><sub>1</sub> − <em>v</em><sub>0</sub>)/(<em>t</em><sub>1</sub> − <em>t</em><sub>0</sub>) = (5 − 0)/(2 − 0) = <strong>2,5 m/s<sup>2</sup></strong>.",
+              points: 0.25,
+              keywords: ["2,5", "2.5"]
+            },
+            {
+              id: "B1_S2",
+              text: "<strong>a) Giai đoạn 2 s → 6 s:</strong> Vận tốc không đổi (5 m/s) nên <em>a</em><sub>2</sub> = <strong>0 m/s<sup>2</sup></strong>.",
+              points: 0.25,
+              keywords: ["a2 = 0", "a2=0", "= 0", "0 m/s", "không đổi"]
+            },
+            {
+              id: "B1_S3",
+              text: "<strong>a) Giai đoạn 6 s → 8 s:</strong> <em>a</em><sub>3</sub> = (<em>v</em><sub>3</sub> − <em>v</em><sub>2</sub>)/(<em>t</em><sub>3</sub> − <em>t</em><sub>2</sub>) = (0 − 5)/(8 − 6) = <strong>−2,5 m/s<sup>2</sup></strong>.",
+              points: 0.25,
+              keywords: ["-2,5", "-2.5", "−2,5", "−2.5"]
+            },
+            {
+              id: "B1_S4",
+              text: "<strong>b) Độ dịch chuyển trong 8 s:</strong> Ô tô không đổi chiều nên <em>d</em> = <em>s</em> = diện tích hình thang = (8 + 4)·5 / 2 = <strong>30 m</strong>.",
+              points: 0.50,
+              keywords: ["30"]
+            },
+            {
+              id: "B1_S5",
+              text: "<strong>b) Tốc độ trung bình:</strong> <em>v</em><sub>tb</sub> = <em>s</em> / <em>t</em> = 30 / 8 = <strong>3,75 m/s</strong>.",
+              points: 0.25,
+              keywords: ["3,75", "3.75"]
+            }
+          ]
+        },
+        {
+          id: "P4_B2",
+          title: "Bài tự luận: Định luật II Newton & Lực ma sát",
+          text: "Một vật có khối lượng <em>m</em> = 2 kg đang nằm yên trên mặt sàn nằm ngang thì chịu tác dụng của lực kéo <span class='vec-wrap'><span class='vec-arr'>→</span><span>F</span></span> theo phương ngang có độ lớn <em>F</em> = 10 N (như hình vẽ). Hệ số ma sát trượt giữa vật và mặt sàn là <em>μ</em> = 0,2. Lấy gia tốc rơi tự do <em>g</em> = 10 m/s<sup>2</sup>.<br><strong>a)</strong> Biểu diễn các lực tác dụng lên vật và tính gia tốc của vật.<br><strong>b)</strong> Sau khi vật chuyển động được 4 s kể từ lúc bắt đầu kéo thì người ta ngừng tác dụng lực kéo <span class='vec-wrap'><span class='vec-arr'>→</span><span>F</span></span>. Tính quãng đường vật trượt thêm được kể từ lúc ngừng kéo cho đến khi dừng hẳn.",
+          svg: `<svg viewBox="0 0 320 130" width="300" height="122" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="320" height="130" fill="#ffffff"/>
+            <!-- Floor -->
+            <line x1="30" y1="95" x2="290" y2="95" stroke="#0f172a" stroke-width="2"/>
+            <g stroke="#64748b" stroke-width="1.2">
+              <line x1="40" y1="95" x2="32" y2="106"/>
+              <line x1="60" y1="95" x2="52" y2="106"/>
+              <line x1="80" y1="95" x2="72" y2="106"/>
+              <line x1="100" y1="95" x2="92" y2="106"/>
+              <line x1="120" y1="95" x2="112" y2="106"/>
+              <line x1="140" y1="95" x2="132" y2="106"/>
+              <line x1="160" y1="95" x2="152" y2="106"/>
+              <line x1="180" y1="95" x2="172" y2="106"/>
+              <line x1="200" y1="95" x2="192" y2="106"/>
+              <line x1="220" y1="95" x2="212" y2="106"/>
+              <line x1="240" y1="95" x2="232" y2="106"/>
+              <line x1="260" y1="95" x2="252" y2="106"/>
+              <line x1="280" y1="95" x2="272" y2="106"/>
+            </g>
+            <!-- Block -->
+            <rect x="105" y="45" width="76" height="50" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+            <text x="143" y="74" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">m = 2 kg</text>
+            <!-- Force F -->
+            <line x1="181" y1="70" x2="255" y2="70" stroke="#dc2626" stroke-width="2.4"/>
+            <polygon points="258,70 247,65 247,75" fill="#dc2626"/>
+            <text x="218" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">F</text>
+            <line x1="213" y1="47" x2="223" y2="47" stroke="#dc2626" stroke-width="1.3"/>
+            <polygon points="225,47 221,45 221,49" fill="#dc2626"/>
+          </svg>`,
+          solutionSvg: `<div style="margin-top:8px; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:6px; text-align:center;">
+            <div style="font-size:0.78rem; font-weight:700; color:#1e3a8a; margin-bottom:2px;">Hình vẽ chuẩn 4 lực tác dụng lên vật:</div>
+            <svg viewBox="0 0 320 155" width="280" height="135" xmlns="http://www.w3.org/2000/svg">
+              <line x1="30" y1="100" x2="290" y2="100" stroke="#0f172a" stroke-width="1.8"/>
+              <rect x="122" y="56" width="76" height="44" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+              <circle cx="160" cy="78" r="3" fill="#0f172a"/>
+              <!-- N up -->
+              <line x1="160" y1="78" x2="160" y2="20" stroke="#16a34a" stroke-width="2.2"/>
+              <polygon points="160,16 155,26 165,26" fill="#16a34a"/>
+              <text x="172" y="27" font-size="12" font-weight="bold" fill="#16a34a">N</text>
+              <!-- P down -->
+              <line x1="160" y1="78" x2="160" y2="138" stroke="#1e3a8a" stroke-width="2.2"/>
+              <polygon points="160,142 155,132 165,132" fill="#1e3a8a"/>
+              <text x="172" y="138" font-size="12" font-weight="bold" fill="#1e3a8a">P</text>
+              <!-- F right -->
+              <line x1="160" y1="78" x2="245" y2="78" stroke="#dc2626" stroke-width="2.2"/>
+              <polygon points="249,78 239,73 239,83" fill="#dc2626"/>
+              <text x="238" y="68" font-size="12" font-weight="bold" fill="#dc2626">F</text>
+              <!-- Fms left -->
+              <line x1="160" y1="100" x2="92" y2="100" stroke="#d97706" stroke-width="2.4"/>
+              <polygon points="88,100 98,95 98,105" fill="#d97706"/>
+              <text x="72" y="92" font-size="11" font-weight="bold" fill="#d97706">Fms</text>
+            </svg>
+          </div>`,
+          maxPoints: 1.5,
+          rubric: [
+            {
+              id: "B2_S1",
+              text: "<strong>a) Biểu diễn đúng 4 lực:</strong> Trọng lực <span class='vec-wrap'><span class='vec-arr'>→</span><span>P</span></span> (xuống), phản lực <span class='vec-wrap'><span class='vec-arr'>→</span><span>N</span></span> (lên), lực kéo <span class='vec-wrap'><span class='vec-arr'>→</span><span>F</span></span> (cùng chiều CĐ), lực ma sát trượt <span class='vec-wrap'><span class='vec-arr'>→</span><span>F</span></span><sub>ms</sub> (ngược chiều CĐ).",
+              points: 0.25,
+              keywords: ["trọng lực", "phản lực", "ma sát", "lực kéo", "4 lực"]
+            },
+            {
+              id: "B2_S2",
+              text: "<strong>a) Định luật II Newton &amp; Lực ma sát:</strong> <span class='vec-wrap'><span class='vec-arr'>→</span><span>F</span></span> + <span class='vec-wrap'><span class='vec-arr'>→</span><span>F</span></span><sub>ms</sub> + <span class='vec-wrap'><span class='vec-arr'>→</span><span>N</span></span> + <span class='vec-wrap'><span class='vec-arr'>→</span><span>P</span></span> = <em>m</em><span class='vec-wrap'><span class='vec-arr'>→</span><span>a</span></span>. Chiếu phương thẳng đứng: <em>N</em> = <em>P</em> = <em>mg</em> = 2·10 = <strong>20 N</strong> ⇒ <em>F</em><sub>ms</sub> = <em>μN</em> = 0,2·20 = <strong>4 N</strong>.",
+              points: 0.25,
+              keywords: ["20", "4 n", "fms = 4", "f_ms = 4"]
+            },
+            {
+              id: "B2_S3",
+              text: "<strong>a) Chiếu phương ngang tính gia tốc:</strong> <em>F</em> − <em>F</em><sub>ms</sub> = <em>ma</em> ⇒ <em>a</em> = (10 − 4)/2 = <strong>3 m/s<sup>2</sup></strong>.",
+              points: 0.25,
+              keywords: ["a = 3", "a=3", "= 3 m/s", "3m/s"]
+            },
+            {
+              id: "B2_S4",
+              text: "<strong>b) Vận tốc sau 4 s:</strong> <em>v</em><sub>1</sub> = <em>v</em><sub>0</sub> + <em>a·t</em> = 0 + 3·4 = <strong>12 m/s</strong>.",
+              points: 0.25,
+              keywords: ["12"]
+            },
+            {
+              id: "B2_S5",
+              text: "<strong>b) Gia tốc sau khi ngừng kéo:</strong> <em>a'</em> = −<em>F</em><sub>ms</sub> / <em>m</em> = −4 / 2 = <strong>−2 m/s<sup>2</sup></strong>.",
+              points: 0.25,
+              keywords: ["-2", "−2"]
+            },
+            {
+              id: "B2_S6",
+              text: "<strong>b) Quãng đường trượt thêm đến khi dừng hẳn (<em>v</em><sub>2</sub> = 0):</strong> <em>s'</em> = (<em>v</em><sub>2</sub><sup>2</sup> − <em>v</em><sub>1</sub><sup>2</sup>)/(2<em>a'</em>) = (0 − 12<sup>2</sup>)/[2·(−2)] = <strong>36 m</strong>.",
+              points: 0.25,
+              keywords: ["36"]
+            }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. WEB AUDIO API (TỔNG HỢP ÂM THANH TƯƠNG TÁC THUẦN JS)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', delay = 0, vol = 0.12) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playClick() {
+      playTone(620, 0.06, 'sine', 0, 0.08);
+    }
+
+    function playCorrect() {
+      playTone(523.25, 0.12, 'triangle', 0, 0.14);
+      playTone(659.25, 0.14, 'triangle', 0.09, 0.14);
+      playTone(783.99, 0.22, 'triangle', 0.18, 0.16);
+    }
+
+    function playWrong() {
+      playTone(230, 0.18, 'sawtooth', 0, 0.08);
+      playTone(185, 0.25, 'sawtooth', 0.14, 0.08);
+    }
+
+    function playVictory() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, idx) => playTone(n, 0.26, 'triangle', idx * 0.11, 0.16));
+      playTone(1046.5, 0.5, 'sine', 0.45, 0.15);
+    }
+
+    // =========================================================================
+    // 3. TRẠNG THÁI ỨNG DỤNG & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_PROFILE_KEY = "vatly10_hk1_de101_profile_v1";
+    const STORAGE_MASTERY_KEY = "vatly10_hk1_de101_mastery_v1";
+
+    let studentProfile = null;
+    let masteryCount = 0;
+
+    // Trạng thái lượt làm bài hiện tại
+    let currentAttempt = null;
+    let isSubmitted = false;
+    let attemptMasteryAwarded = false;
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let lastFocusedTextareaId = null;
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function loadStorage() {
+      try {
+        const p = localStorage.getItem(STORAGE_PROFILE_KEY);
+        if (p) studentProfile = JSON.parse(p);
+        const m = localStorage.getItem(STORAGE_MASTERY_KEY);
+        if (m !== null) masteryCount = Math.max(0, parseInt(m, 10) || 0);
+      } catch (e) {}
+      updateMasteryUI();
+    }
+
+    function saveProfile(profile) {
+      studentProfile = profile;
+      try {
+        localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(profile));
+      } catch (e) {}
+    }
+
+    function saveMastery(count) {
+      masteryCount = count;
+      try {
+        localStorage.setItem(STORAGE_MASTERY_KEY, String(count));
+      } catch (e) {}
+      updateMasteryUI();
+    }
+
+    function updateMasteryUI() {
+      const shown = Math.min(masteryCount, 3);
+      const pill = document.getElementById("header-mastery");
+      const textEl = document.getElementById("mastery-count-text");
+      if (masteryCount >= 3) {
+        textEl.textContent = "3/3 lần (Đã thuộc bài!)";
+        pill.classList.add("mastered");
+      } else {
+        textEl.textContent = `${shown}/3 lần`;
+        pill.classList.remove("mastered");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("status-toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerSeconds = 0;
+      document.getElementById("timer-display").textContent = "⏱ 00:00";
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        document.getElementById("timer-display").textContent = `⏱ ${formatTime(timerSeconds)}`;
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // 4. KHỞI TẠO LƯỢT LÀM BÀI (XÁO TRỘN CHỐNG HỌC VẸT)
+    // =========================================================================
+    function createNewAttempt() {
+      isSubmitted = false;
+      attemptMasteryAwarded = false;
+
+      // Xáo trộn câu hỏi Phần I và xáo trộn vị trí 4 phương án A, B, C, D
+      const p1 = shuffleArray(RAW_DATA.part1).map((q) => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+
+      // Xáo trộn thứ tự 2 câu Phần II (giữ nguyên thứ tự các ý a, b, c, d)
+      const p2 = shuffleArray(RAW_DATA.part2);
+
+      // Xáo trộn thứ tự 4 câu Phần III
+      const p3 = shuffleArray(RAW_DATA.part3);
+
+      // Xáo trộn thứ tự 2 bài Phần IV
+      const p4 = shuffleArray(RAW_DATA.part4);
+
+      currentAttempt = {
+        p1,
+        p2,
+        p3,
+        p4,
+        answers: {
+          p1: {}, // { [q.id]: selectedIndex }
+          p2: {}, // { [q.id]: { a: true/false, ... } }
+          p3: {}, // { [q.id]: "string" }
+          p4: {}, // { [q.id]: "essay string" }
+          p4Rubric: {} // { [step.id]: boolean }
+        }
+      };
+
+      renderAllSections();
+      document.getElementById("result-section").classList.remove("visible");
+      document.getElementById("submit-exam-btn").classList.remove("hidden");
+      document.getElementById("retry-exam-btn").classList.add("hidden");
+      document.getElementById("submit-hint-text").textContent =
+        "Hãy kiểm tra đủ 4 phần trước khi nộp bài. Hệ thống sẽ chấm điểm tự động và mở đáp án chi tiết!";
+      switchSection("sec-1");
+      updateNavStats();
+      startTimer();
+    }
+
+    // =========================================================================
+    // 5. RENDER GIAO DIỆN 4 PHẦN
+    // =========================================================================
+    function renderAllSections() {
+      renderPart1();
+      renderPart2();
+      renderPart3();
+      renderPart4();
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-container");
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = currentAttempt.p1.map((q, idx) => `
+        <div class="q-card" id="card-${q.id}">
+          <div class="q-header">
+            <span class="q-num">Câu ${idx + 1}</span>
+            <span class="q-points">0,25 điểm</span>
+          </div>
+          <div class="q-text">${q.text}</div>
+          <div class="options-grid">
+            ${q.shuffledOptions.map((opt, optIdx) => `
+              <button type="button" class="option-btn" data-qid="${q.id}" data-opt="${optIdx}" onclick="selectPart1('${q.id}', ${optIdx})">
+                <span class="opt-letter">${letters[optIdx]}</span>
+                <span>${opt.text}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="explain-box" id="exp-${q.id}">
+            <span class="explain-title">💡 Giải thích chi tiết:</span>
+            ${q.explanation}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPart2() {
+      const container = document.getElementById("part2-container");
+      container.innerHTML = currentAttempt.p2.map((q, idx) => `
+        <div class="q-card" id="card-${q.id}">
+          <div class="q-header">
+            <span class="q-num">Câu ${idx + 13}</span>
+            <span class="q-points" id="pts-${q.id}">Tối đa 1,00 điểm</span>
+          </div>
+          <div class="q-text">${q.text}</div>
+          ${q.svg ? `<div class="q-diagram">${q.svg}</div>` : ""}
+          <div>
+            ${q.items.map(item => `
+              <div class="tf-item" id="tf-${q.id}-${item.key}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${item.key})</strong> ${item.text}</div>
+                  <div class="tf-actions">
+                    <button type="button" class="tf-btn" id="btn-${q.id}-${item.key}-T" onclick="selectPart2('${q.id}', '${item.key}', true)">Đúng</button>
+                    <button type="button" class="tf-btn" id="btn-${q.id}-${item.key}-F" onclick="selectPart2('${q.id}', '${item.key}', false)">Sai</button>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="explain-box" id="exp-${q.id}">
+            <span class="explain-title">💡 Hướng dẫn giải chi tiết:</span>
+            ${q.explanation}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPart3() {
+      const container = document.getElementById("part3-container");
+      container.innerHTML = currentAttempt.p3.map((q, idx) => `
+        <div class="q-card" id="card-${q.id}">
+          <div class="q-header">
+            <span class="q-num">Câu ${idx + 15}</span>
+            <span class="q-points" id="pts-${q.id}">0,50 điểm</span>
+          </div>
+          <div class="q-text">${q.text}</div>
+          <div class="short-input-wrap">
+            <input type="text" inputmode="decimal" class="short-input" id="inp-${q.id}"
+              placeholder="Nhập đáp số..." oninput="inputPart3('${q.id}', this.value)" />
+            <span class="short-unit">${q.unit}</span>
+            <span id="res-tag-${q.id}" style="font-size:0.85rem; font-weight:700;"></span>
+          </div>
+          <div class="explain-box" id="exp-${q.id}">
+            <span class="explain-title">💡 Đáp án chuẩn: <span style="color:#16a34a;">${String(q.answer).replace(".", ",")} ${q.unit}</span></span>
+            ${q.explanation}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    const PHYSICS_SYMBOLS = ["Δ", "Ω", "μ", "λ", "ω", "φ", "π", "α", "≈", "·", "²", "³", "√", "⇒", "°", "⃗"];
+
+    function renderPart4() {
+      const container = document.getElementById("part4-container");
+      container.innerHTML = currentAttempt.p4.map((q, idx) => `
+        <div class="q-card" id="card-${q.id}">
+          <div class="q-header">
+            <span class="q-num">Bài ${idx + 1} (Tự luận)</span>
+            <span class="q-points" id="pts-${q.id}">1,50 điểm</span>
+          </div>
+          <div class="q-text">${q.text}</div>
+          ${q.svg ? `<div class="q-diagram">${q.svg}</div>` : ""}
+          <div class="symbol-toolbar">
+            <span style="font-size:0.76rem; color:#475569; font-weight:700; align-self:center; margin-right:4px;">Chèn nhanh:</span>
+            ${PHYSICS_SYMBOLS.map(sym => `
+              <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '${sym}')">${sym}</button>
+            `).join("")}
+          </div>
+          <textarea class="essay-textarea" id="txt-${q.id}"
+            placeholder="Trình bày lời giải chi tiết cho Bài ${idx + 1} tại đây (viết rõ công thức, phép tính và đơn vị)..."
+            onfocus="lastFocusedTextareaId='txt-${q.id}'"
+            oninput="inputPart4('${q.id}', this.value)"></textarea>
+
+          <!-- Biểu điểm đối chiếu (hiển thị sau khi nộp bài) -->
+          <div class="rubric-box" id="rubric-${q.id}">
+            <div class="rubric-header">
+              <h4>📋 Đáp án chuẩn &amp; Tự chấm từng bước (Bài ${idx + 1})</h4>
+              <span class="rubric-score-badge" id="rubric-badge-${q.id}">0,00 / 1,50 đ</span>
+            </div>
+            ${q.solutionSvg || ""}
+            <p style="font-size:0.8rem; color:#475569; margin:6px 0 10px;">
+              Hệ thống gợi ý tích chọn dựa trên bài làm của em. Em hãy đối chiếu kỹ và tích lại cho chính xác:
+            </p>
+            <div>
+              ${q.rubric.map(step => `
+                <label class="rubric-step">
+                  <input type="checkbox" id="chk-${step.id}" onchange="toggleRubricStep('${q.id}', '${step.id}', this.checked)" />
+                  <span class="rubric-step-text">${step.text}</span>
+                  <span class="rubric-step-pts">+${step.points.toFixed(2).replace(".", ",")}đ</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 6. TƯƠNG TÁC LÀM BÀI
+    // =========================================================================
+    window.switchSection = function(secId) {
+      document.querySelectorAll(".exam-section").forEach(el => el.classList.remove("active"));
+      document.getElementById(secId).classList.add("active");
+      document.querySelectorAll(".nav-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.target === secId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.querySelectorAll(".nav-tab").forEach(tab => {
+      tab.addEventListener("click", () => switchSection(tab.dataset.target));
+    });
+
+    window.selectPart1 = function(qId, optIdx) {
+      if (isSubmitted) return;
+      playClick();
+      currentAttempt.answers.p1[qId] = optIdx;
+      const card = document.getElementById(`card-${qId}`);
+      card.querySelectorAll(".option-btn").forEach((btn, i) => {
+        btn.classList.toggle("selected", i === optIdx);
+      });
+      updateNavStats();
+    };
+
+    window.selectPart2 = function(qId, itemKey, val) {
+      if (isSubmitted) return;
+      playClick();
+      if (!currentAttempt.answers.p2[qId]) currentAttempt.answers.p2[qId] = {};
+      currentAttempt.answers.p2[qId][itemKey] = val;
+
+      const btnT = document.getElementById(`btn-${qId}-${itemKey}-T`);
+      const btnF = document.getElementById(`btn-${qId}-${itemKey}-F`);
+      btnT.classList.toggle("active-true", val === true);
+      btnF.classList.toggle("active-false", val === false);
+      updateNavStats();
+    };
+
+    window.inputPart3 = function(qId, val) {
+      if (isSubmitted) return;
+      currentAttempt.answers.p3[qId] = val;
+      updateNavStats();
+    };
+
+    window.inputPart4 = function(qId, val) {
+      if (isSubmitted) return;
+      currentAttempt.answers.p4[qId] = val;
+      updateNavStats();
+    };
+
+    window.insertSymbol = function(qId, sym) {
+      if (isSubmitted) return;
+      const ta = document.getElementById(`txt-${qId}`);
+      if (!ta) return;
+      const start = ta.selectionStart || 0;
+      const end = ta.selectionEnd || 0;
+      const val = ta.value;
+      ta.value = val.slice(0, start) + sym + val.slice(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + sym.length;
+      currentAttempt.answers.p4[qId] = ta.value;
+      playClick();
+      updateNavStats();
+    };
+
+    function updateNavStats() {
+      const p1Done = Object.keys(currentAttempt.answers.p1).length;
+      const p2Done = currentAttempt.p2.filter(q => {
+        const ans = currentAttempt.answers.p2[q.id] || {};
+        return Object.keys(ans).length === 4;
+      }).length;
+      const p3Done = currentAttempt.p3.filter(q => {
+        const v = (currentAttempt.answers.p3[q.id] || "").trim();
+        return v.length > 0;
+      }).length;
+      const p4Done = currentAttempt.p4.filter(q => {
+        const v = (currentAttempt.answers.p4[q.id] || "").trim();
+        return v.length >= 5;
+      }).length;
+
+      document.getElementById("stat-p1").textContent = `${p1Done}/12 câu`;
+      document.getElementById("stat-p2").textContent = `${p2Done}/2 câu`;
+      document.getElementById("stat-p3").textContent = `${p3Done}/4 câu`;
+      document.getElementById("stat-p4").textContent = `${p4Done}/2 bài`;
+
+      document.querySelector('[data-target="sec-1"]').classList.toggle("complete", p1Done === 12);
+      document.querySelector('[data-target="sec-2"]').classList.toggle("complete", p2Done === 2);
+      document.querySelector('[data-target="sec-3"]').classList.toggle("complete", p3Done === 4);
+      document.querySelector('[data-target="sec-4"]').classList.toggle("complete", p4Done === 2);
+    }
+
+    // =========================================================================
+    // 7. CHẤM ĐIỂM THÔNG MINH & LOGIC HOÀN THÀNH 3/3 LẦN
+    // =========================================================================
+    function normalizeNumberInput(val) {
+      if (!val) return NaN;
+      const cleaned = val.trim().replace(/,/g, ".").replace(/\s+/g, "");
+      const match = cleaned.match(/^[-+]?\d*\.?\d+/);
+      if (!match) return NaN;
+      return parseFloat(match[0]);
+    }
+
+    function isPart3Correct(userVal, targetNum) {
+      const num = normalizeNumberInput(userVal);
+      if (isNaN(num)) return false;
+      return Math.abs(num - targetNum) <= 0.015;
+    }
+
+    function checkCompleteness() {
+      const missing = [];
+      currentAttempt.p1.forEach((q, idx) => {
+        if (currentAttempt.answers.p1[q.id] === undefined) {
+          missing.push({ sec: "sec-1", label: `Phần I - Câu ${idx + 1}`, elId: `card-${q.id}` });
+        }
+      });
+      currentAttempt.p2.forEach((q, idx) => {
+        const ans = currentAttempt.answers.p2[q.id] || {};
+        if (Object.keys(ans).length < 4) {
+          missing.push({ sec: "sec-2", label: `Phần II - Câu ${idx + 13} (cần chọn đủ 4 ý a,b,c,d)`, elId: `card-${q.id}` });
+        }
+      });
+      currentAttempt.p3.forEach((q, idx) => {
+        const v = (currentAttempt.answers.p3[q.id] || "").trim();
+        if (!v) {
+          missing.push({ sec: "sec-3", label: `Phần III - Câu ${idx + 15}`, elId: `card-${q.id}` });
+        }
+      });
+      currentAttempt.p4.forEach((q, idx) => {
+        const v = (currentAttempt.answers.p4[q.id] || "").trim();
+        if (v.length < 5) {
+          missing.push({ sec: "sec-4", label: `Phần IV - Bài ${idx + 1} (chưa gõ lời giải)`, elId: `card-${q.id}` });
+        }
+      });
+      return missing;
+    }
+
+    document.getElementById("submit-exam-btn").addEventListener("click", () => {
+      const missing = checkCompleteness();
+      if (missing.length > 0) {
+        openIncompleteModal(missing);
+      } else {
+        gradeExam(true);
+      }
+    });
+
+    function openIncompleteModal(missing) {
+      const modal = document.getElementById("app-modal");
+      const content = document.getElementById("modal-content");
+      const preview = missing.slice(0, 6).map(m => `<li>${m.label}</li>`).join("");
+      const more = missing.length > 6 ? `<li>...và ${missing.length - 6} mục khác</li>` : "";
+
+      content.innerHTML = `
+        <h3>⚠️ Em còn ${missing.length} mục chưa hoàn thành</h3>
+        <p style="font-size:0.9rem; color:#334155;">Để được công nhận <strong>1 lần chinh phục</strong>, em cần làm trọn vẹn cả 4 phần (kể cả phần Tự luận).</p>
+        <ul style="font-size:0.86rem; color:#dc2626; padding-left:20px; margin:10px 0;">
+          ${preview}${more}
+        </ul>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button type="button" class="btn-primary" style="flex:1;" id="btn-back-missing">↩️ Quay lại làm tiếp</button>
+          <button type="button" class="btn-secondary" id="btn-force-submit">Vẫn nộp bài</button>
+        </div>
+      `;
+      modal.classList.add("open");
+
+      document.getElementById("btn-back-missing").onclick = () => {
+        modal.classList.remove("open");
+        const first = missing[0];
+        switchSection(first.sec);
+        setTimeout(() => {
+          const el = document.getElementById(first.elId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
+      };
+
+      document.getElementById("btn-force-submit").onclick = () => {
+        modal.classList.remove("open");
+        gradeExam(false);
+      };
+    }
+
+    let cachedObjectiveScore = { p1Score: 0, p1Right: 0, p2Score: 0, p2Detail: "", p3Score: 0, p3Right: 0, isFullyCompleted: false };
+
+    function gradeExam(isFullyCompleted) {
+      isSubmitted = true;
+      stopTimer();
+
+      // 1. Chấm Phần I
+      let p1Right = 0;
+      currentAttempt.p1.forEach(q => {
+        const chosen = currentAttempt.answers.p1[q.id];
+        const card = document.getElementById(`card-${q.id}`);
+        const btns = card.querySelectorAll(".option-btn");
+        let isRight = false;
+
+        btns.forEach((btn, idx) => {
+          btn.disabled = true;
+          const opt = q.shuffledOptions[idx];
+          if (opt.isCorrect) {
+            btn.classList.add("opt-correct");
+          }
+          if (idx === chosen) {
+            if (opt.isCorrect) isRight = true;
+            else btn.classList.add("opt-wrong");
+          }
+        });
+
+        if (isRight) {
+          p1Right++;
+          card.classList.add("correct-card");
+        } else {
+          card.classList.add("wrong-card");
+        }
+        document.getElementById(`exp-${q.id}`).classList.add("visible");
+      });
+      const p1Score = p1Right * 0.25;
+
+      // 2. Chấm Phần II (chuẩn Bộ GD&ĐT: 1->0.1, 2->0.25, 3->0.5, 4->1.0)
+      let p2Score = 0;
+      const p2Map = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
+      let p2RightItemsTotal = 0;
+
+      currentAttempt.p2.forEach(q => {
+        const ans = currentAttempt.answers.p2[q.id] || {};
+        let rightItems = 0;
+        q.items.forEach(item => {
+          const userVal = ans[item.key];
+          const tfBox = document.getElementById(`tf-${q.id}-${item.key}`);
+          const btnT = document.getElementById(`btn-${q.id}-${item.key}-T`);
+          const btnF = document.getElementById(`btn-${q.id}-${item.key}-F`);
+          btnT.disabled = true;
+          btnF.disabled = true;
+
+          if (userVal === item.isTrue) {
+            rightItems++;
+            tfBox.classList.add("tf-correct");
+            if (userVal === true) btnT.classList.add("res-correct");
+            else btnF.classList.add("res-correct");
+          } else {
+            tfBox.classList.add("tf-wrong");
+            if (userVal === true) btnT.classList.add("res-wrong");
+            if (userVal === false) btnF.classList.add("res-wrong");
+            // Đánh dấu đáp án đúng
+            if (item.isTrue) btnT.style.border = "2px solid #16a34a";
+            else btnF.style.border = "2px solid #16a34a";
+          }
+        });
+
+        p2RightItemsTotal += rightItems;
+        const qScore = p2Map[rightItems];
+        p2Score += qScore;
+        document.getElementById(`pts-${q.id}`).textContent =
+          `Đạt ${qScore.toFixed(2).replace(".", ",")} / 1,00 điểm (${rightItems}/4 ý)`;
+        document.getElementById(`card-${q.id}`).classList.add(rightItems === 4 ? "correct-card" : rightItems === 0 ? "wrong-card" : "");
+        document.getElementById(`exp-${q.id}`).classList.add("visible");
+      });
+
+      // 3. Chấm Phần III
+      let p3Right = 0;
+      currentAttempt.p3.forEach(q => {
+        const inp = document.getElementById(`inp-${q.id}`);
+        inp.disabled = true;
+        const val = currentAttempt.answers.p3[q.id] || "";
+        const card = document.getElementById(`card-${q.id}`);
+        const tag = document.getElementById(`res-tag-${q.id}`);
+
+        if (isPart3Correct(val, q.answer)) {
+          p3Right++;
+          card.classList.add("correct-card");
+          tag.innerHTML = `<span style="color:#16a34a;">✅ Chính xác (+0,5đ)</span>`;
+        } else {
+          card.classList.add("wrong-card");
+          tag.innerHTML = `<span style="color:#dc2626;">❌ Chưa đúng</span>`;
+        }
+        document.getElementById(`exp-${q.id}`).classList.add("visible");
+      });
+      const p3Score = p3Right * 0.5;
+
+      // 4. Mở khóa & Gợi ý tự chấm Phần IV
+      currentAttempt.p4.forEach(q => {
+        const ta = document.getElementById(`txt-${q.id}`);
+        ta.disabled = true;
+        const textLower = (ta.value || "").toLowerCase();
+        const rubricBox = document.getElementById(`rubric-${q.id}`);
+        rubricBox.classList.add("visible");
+
+        q.rubric.forEach(step => {
+          let matched = false;
+          if (textLower.trim().length >= 8) {
+            matched = step.keywords.some(kw => textLower.includes(kw.toLowerCase()));
+          }
+          currentAttempt.answers.p4Rubric[step.id] = matched;
+          const chk = document.getElementById(`chk-${step.id}`);
+          if (chk) chk.checked = matched;
+        });
+        updatePart4Badge(q.id);
+      });
+
+      cachedObjectiveScore = {
+        p1Score,
+        p1Right,
+        p2Score,
+        p2Detail: `Đúng ${p2RightItemsTotal}/8 ý`,
+        p3Score,
+        p3Right,
+        isFullyCompleted
+      };
+
+      // Cập nhật giao diện sau nộp bài
+      document.getElementById("submit-exam-btn").classList.add("hidden");
+      document.getElementById("retry-exam-btn").classList.remove("hidden");
+      document.getElementById("submit-hint-text").textContent =
+        "Bài thi đã được chấm! Hãy xem Phiếu kết quả bên dưới và đối chiếu biểu điểm Phần IV.";
+      document.getElementById("result-section").classList.add("visible");
+
+      recalculateTotalAndCertificate(true);
+
+      setTimeout(() => {
+        document.getElementById("result-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+    }
+
+    function updatePart4Badge(qId) {
+      const q = currentAttempt.p4.find(item => item.id === qId);
+      if (!q) return 0;
+      let pts = 0;
+      q.rubric.forEach(step => {
+        if (currentAttempt.answers.p4Rubric[step.id]) pts += step.points;
+      });
+      document.getElementById(`rubric-badge-${qId}`).textContent = `${pts.toFixed(2).replace(".", ",")} / 1,50 đ`;
+      document.getElementById(`pts-${qId}`).textContent = `Tự chấm: ${pts.toFixed(2).replace(".", ",")} / 1,50 điểm`;
+      return pts;
+    }
+
+    window.toggleRubricStep = function(qId, stepId, checked) {
+      currentAttempt.answers.p4Rubric[stepId] = checked;
+      playClick();
+      updatePart4Badge(qId);
+      recalculateTotalAndCertificate(false);
+    };
+
+    function recalculateTotalAndCertificate(isInitialSubmit) {
+      let p4Score = 0;
+      const p4PerQ = {};
+      currentAttempt.p4.forEach(q => {
+        let s = 0;
+        q.rubric.forEach(st => {
+          if (currentAttempt.answers.p4Rubric[st.id]) s += st.points;
+        });
+        p4PerQ[q.id] = s;
+        p4Score += s;
+      });
+
+      const { p1Score, p1Right, p2Score, p2Detail, p3Score, p3Right, isFullyCompleted } = cachedObjectiveScore;
+      const objectiveScore = p1Score + p2Score + p3Score;
+      const totalScore = Math.round((objectiveScore + p4Score) * 100) / 100;
+      const goalVal = parseFloat(studentProfile.goal);
+
+      // Điều kiện tính 1 lần hoàn thành
+      const part4HasContent = currentAttempt.p4.every(q => (currentAttempt.answers.p4[q.id] || "").trim().length >= 5);
+      const qualifiesForMastery = isFullyCompleted && (totalScore >= goalVal || (objectiveScore >= 6.99 && part4HasContent));
+
+      if (qualifiesForMastery && !attemptMasteryAwarded) {
+        attemptMasteryAwarded = true;
+        saveMastery(masteryCount + 1);
+        playVictory();
+        if (masteryCount >= 3) {
+          showToast("🎉 Xuất sắc! Em đã mở khóa danh hiệu ĐÃ THUỘC BÀI 3/3 LẦN!");
+        } else {
+          showToast(`🏆 Tuyệt vời! Tiến độ chinh phục tăng lên ${masteryCount}/3 lần!`);
+        }
+      } else if (isInitialSubmit) {
+        if (totalScore >= goalVal) playCorrect();
+        else playWrong();
+      }
+
+      // Điền Phiếu Kết Quả
+      document.getElementById("cert-name").textContent = studentProfile.name;
+      document.getElementById("cert-class").textContent = studentProfile.className;
+      document.getElementById("cert-goal-time").textContent =
+        `${goalVal.toFixed(1).replace(".", ",")} đ • Thời gian: ${formatTime(timerSeconds)}`;
+      document.getElementById("cert-dream").textContent = studentProfile.dream;
+
+      document.getElementById("cert-p1-detail").textContent = `${p1Right}/12 câu đúng`;
+      document.getElementById("cert-p1-score").textContent = `${p1Score.toFixed(2).replace(".", ",")} / 3,00`;
+
+      document.getElementById("cert-p2-detail").textContent = p2Detail;
+      document.getElementById("cert-p2-score").textContent = `${p2Score.toFixed(2).replace(".", ",")} / 2,00`;
+
+      document.getElementById("cert-p3-detail").textContent = `${p3Right}/4 câu đúng`;
+      document.getElementById("cert-p3-score").textContent = `${p3Score.toFixed(2).replace(".", ",")} / 2,00`;
+
+      document.getElementById("cert-p4-detail").textContent = `Tự chấm đối chiếu`;
+      document.getElementById("cert-p4-score").textContent = `${p4Score.toFixed(2).replace(".", ",")} / 3,00`;
+
+      document.getElementById("cert-total-score").textContent = `${totalScore.toFixed(2).replace(".", ",")} / 10,0`;
+
+      const statusMsg = document.getElementById("cert-status-msg");
+      if (!isFullyCompleted) {
+        statusMsg.innerHTML = `<span style="color:#dc2626;">(Chưa làm đủ 4 phần)</span>`;
+      } else if (qualifiesForMastery) {
+        statusMsg.innerHTML = `<span style="color:#16a34a;">(✓ Đạt mục tiêu!)</span>`;
+      } else {
+        statusMsg.innerHTML = `<span style="color:#d97706;">(Cần thêm ${(goalVal - totalScore).toFixed(2).replace(".", ",")}đ để đạt mục tiêu)</span>`;
+      }
+
+      const shownMastery = Math.min(masteryCount, 3);
+      document.getElementById("cert-mastery-badge").textContent = masteryCount >= 3
+        ? "🏅 DANH HIỆU: ĐÃ THUỘC BÀI (3/3 LẦN)"
+        : `🏆 Tiến độ chinh phục: ${shownMastery}/3 lần`;
+
+      // Trích xuất tóm tắt bài làm Tự luận lên Phiếu
+      const snippetsEl = document.getElementById("cert-essay-snippets");
+      snippetsEl.innerHTML = currentAttempt.p4.map((q, idx) => {
+        const rawText = (currentAttempt.answers.p4[q.id] || "").trim();
+        const safeText = escapeHtml(rawText || "(Học sinh bỏ trống bài làm)");
+        const pts = p4PerQ[q.id] || 0;
+        return `
+          <div class="essay-snippet">
+            <strong style="color:#1e3a8a;">Bài ${idx + 1} (${q.id === "P4_B1" ? "Đồ thị v-t" : "Định luật II Newton"}) — Tự đánh giá: ${pts.toFixed(2).replace(".", ",")}đ:</strong><br>${safeText}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 8. CHỤP ẢNH PHIẾU BÀI LÀM GỬI GIÁO VIÊN (HTML2CANVAS)
+    // =========================================================================
+    document.getElementById("capture-btn").addEventListener("click", async () => {
+      const card = document.getElementById("certificate-card");
+      if (typeof html2canvas === "undefined") {
+        showToast("⚠️ Thư viện chụp ảnh đang tải, vui lòng thử lại sau 2 giây!");
+        return;
+      }
+
+      const btn = document.getElementById("capture-btn");
+      const oldText = btn.textContent;
+      btn.textContent = "⏳ Đang tạo ảnh sắc nét...";
+      btn.disabled = true;
+
+      try {
+        const canvas = await html2canvas(card, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          logging: false
+        });
+        const imgData = canvas.toDataURL("image/png");
+
+        // Tải xuống tự động
+        const link = document.createElement("a");
+        const safeName = (studentProfile.name || "HocSinh").replace(/\s+/g, "_");
+        link.download = `Phieu_VatLi10_${safeName}.png`;
+        link.href = imgData;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        // Hiển thị xem trước trong modal để dễ nhấn giữ lưu/copy trên điện thoại
+        const modal = document.getElementById("app-modal");
+        const content = document.getElementById("modal-content");
+        content.innerHTML = `
+          <h3>📸 Ảnh Phiếu Bài Làm Đã Sẵn Sàng!</h3>
+          <p style="font-size:0.86rem; color:#334155; margin:0 0 8px;">
+            Ảnh đã được tải về máy. Nếu dùng điện thoại (Zalo/Safari), em có thể <strong>nhấn giữ vào ảnh bên dưới</strong> để Lưu hoặc Sao chép gửi ngay cho giáo viên!
+          </p>
+          <img src="${imgData}" alt="Phiếu kết quả Vật lí 10" />
+          <button type="button" class="btn-primary" onclick="document.getElementById('app-modal').classList.remove('open')">
+            Đóng cửa sổ
+          </button>
+        `;
+        modal.classList.add("open");
+        playCorrect();
+      } catch (err) {
+        showToast("❌ Không thể chụp ảnh tự động. Em hãy chụp màn hình điện thoại nhé!");
+      } finally {
+        btn.textContent = oldText;
+        btn.disabled = false;
+      }
+    });
+
+    // =========================================================================
+    // 9. SỰ KIỆN ONBOARDING, LÀM LẠI, ÂM THANH
+    // =========================================================================
+    function enterExamView() {
+      document.getElementById("onboarding-view").classList.add("hidden");
+      document.getElementById("exam-view").classList.remove("hidden");
+
+      document.getElementById("disp-name").textContent = studentProfile.name;
+      document.getElementById("disp-class").textContent = studentProfile.className;
+      document.getElementById("disp-goal").textContent = parseFloat(studentProfile.goal).toFixed(1).replace(".", ",");
+      document.getElementById("disp-dream").textContent = studentProfile.dream;
+
+      createNewAttempt();
+    }
+
+    document.getElementById("onboarding-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("inp-name").value.trim();
+      const className = document.getElementById("inp-class").value.trim();
+      const goal = document.getElementById("inp-goal").value;
+      const dream = document.getElementById("inp-dream").value.trim();
+
+      if (!name || !className || !dream) {
+        showToast("⚠️ Vui lòng điền đầy đủ thông tin trước khi bắt đầu!");
+        return;
+      }
+
+      saveProfile({ name, className, goal, dream });
+      playClick();
+      enterExamView();
+    });
+
+    document.getElementById("edit-profile-btn").addEventListener("click", () => {
+      stopTimer();
+      document.getElementById("inp-name").value = studentProfile.name || "";
+      document.getElementById("inp-class").value = studentProfile.className || "";
+      document.getElementById("inp-goal").value = studentProfile.goal || "8.0";
+      document.getElementById("inp-dream").value = studentProfile.dream || "";
+
+      document.getElementById("exam-view").classList.add("hidden");
+      document.getElementById("onboarding-view").classList.remove("hidden");
+    });
+
+    function handleRetry() {
+      playClick();
+      createNewAttempt();
+      showToast("🔄 Đã tạo đề mới & xáo trộn câu hỏi + đáp án!");
+    }
+
+    document.getElementById("retry-exam-btn").addEventListener("click", handleRetry);
+    document.getElementById("retry-bottom-btn").addEventListener("click", handleRetry);
+
+    document.getElementById("sound-toggle-btn").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.currentTarget.textContent = soundEnabled ? "🔊" : "🔇";
+      if (soundEnabled) playClick();
+      showToast(soundEnabled ? "🔊 Đã bật âm thanh tương tác" : "🔇 Đã tắt âm thanh");
+    });
+
+    // Đóng modal khi bấm ra ngoài
+    document.getElementById("app-modal").addEventListener("click", (e) => {
+      if (e.target.id === "app-modal") {
+        e.currentTarget.classList.remove("open");
+      }
+    });
+
+    // Khởi chạy ứng dụng
+    window.addEventListener("DOMContentLoaded", () => {
+      loadStorage();
+      if (studentProfile && studentProfile.name && studentProfile.className) {
+        // Điền sẵn form để học sinh xác nhận hoặc vào thẳng nếu muốn
+        document.getElementById("inp-name").value = studentProfile.name;
+        document.getElementById("inp-class").value = studentProfile.className;
+        document.getElementById("inp-goal").value = studentProfile.goal || "8.0";
+        document.getElementById("inp-dream").value = studentProfile.dream || "";
+        enterExamView();
+      }
+    });
+  </script>
+</body>
+</html>
+```
